@@ -1,11 +1,12 @@
 # n8n Workflow
 
-Import `wouldliker-recommend.json` into n8n.
+Import `wouldliker-recommend.json` into n8n for smart sound recommendations, or `wouldliker-fixed-sound-router.json` for a faster fixed-sound router that hands one chosen Wouldliker sound to a downstream publisher.
 
-Raw import URL:
+Raw import URLs:
 
 ```text
 https://raw.githubusercontent.com/wouldliker/agent-layer/main/examples/n8n/wouldliker-recommend.json
+https://raw.githubusercontent.com/wouldliker/agent-layer/main/examples/n8n/wouldliker-fixed-sound-router.json
 ```
 
 The workflow has five nodes:
@@ -52,3 +53,28 @@ The final node returns:
 ## Boundary
 
 The workflow stops at recommendation and brief generation. Your own publisher/uploader attaches the official TikTok sound URL in the final upload step.
+
+## Fixed Sound Router
+
+Use `wouldliker-fixed-sound-router.json` when another workflow already handles video creation and posting, and only needs a fixed Wouldliker sound.
+
+Input:
+
+```json
+{
+  "sound_slug": "vlog",
+  "source_id": "optional-video-or-job-id"
+}
+```
+
+Valid slugs:
+
+- `vlog`
+- `product-reveal`
+- `core`
+- `presentation`
+- `affirmation`
+- `hala-madrid`
+- `barcelona`
+
+If `sound_slug` is omitted, the workflow defaults to `vlog`.

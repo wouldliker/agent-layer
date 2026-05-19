@@ -30,10 +30,11 @@ workflow-automation
 
 ## n8n
 
-Public file URL after GitHub publish:
+Public file URLs after GitHub publish:
 
 ```text
 https://raw.githubusercontent.com/wouldliker/agent-layer/main/examples/n8n/wouldliker-recommend.json
+https://raw.githubusercontent.com/wouldliker/agent-layer/main/examples/n8n/wouldliker-fixed-sound-router.json
 ```
 
 Submission title:
@@ -111,6 +112,77 @@ Creator hub notes:
 4. Choose **Import from File**.
 5. Select `examples/n8n/wouldliker-recommend.json`.
 6. Test the webhook with the payload in `examples/n8n/README.md`.
+
+## n8n Fixed Sound Router
+
+Submission title:
+
+```text
+Add a fixed Wouldliker TikTok sound to any content workflow
+```
+
+Short description:
+
+```text
+Webhook workflow that returns one fixed Wouldliker sound profile, TikTok sound URL, music ID, page URL, saturation state, and boundary copy for downstream publishers or autoposting systems.
+```
+
+Tags:
+
+```text
+TikTok, sound metadata, content automation, autoposting, webhook, HTTP Request
+```
+
+Long description:
+
+```text
+## How it works
+
+This workflow adds one fixed Wouldliker TikTok sound to any downstream posting or content workflow.
+
+1. A webhook receives an optional `sound_slug`.
+2. The workflow defaults to `vlog` when no sound is provided.
+3. It fetches the official sound profile from `GET /api/sounds/{slug}`.
+4. The final node returns a flat object with TikTok sound URL, music ID, page URL, saturation state, and boundary copy.
+
+Use this when another system already chooses, renders, uploads, or posts the video and only needs the official Wouldliker sound fields.
+
+## Set up steps
+
+Setup takes about 3 minutes.
+
+1. Import the template.
+2. Execute the workflow once to enable the test webhook.
+3. Send a POST request with `sound_slug`, or omit it to use `vlog`.
+4. Connect the final output to your own uploader, scheduler, browser automation, CMS, or content queue.
+
+Valid slugs: `vlog`, `product-reveal`, `core`, `presentation`, `affirmation`, `hala-madrid`, `barcelona`.
+
+No credentials or API keys are required.
+
+## Boundaries
+
+This workflow prepares sound metadata only.
+
+- It does not auto-post to TikTok.
+- It does not download or redistribute audio.
+- It does not guarantee views.
+- A downstream publisher must support attaching the returned `tiktok_sound_url` or `tiktok_music_id` for official TikTok sound usage.
+- If the publisher only uploads an MP4, official sound usage may not be counted by TikTok.
+```
+
+Expected final fields:
+
+```text
+source_id
+sound_name
+sound_slug
+tiktok_sound_url
+tiktok_music_id
+page_url
+saturation_state
+copy_boundary
+```
 
 ## What To Do After Publishing
 
