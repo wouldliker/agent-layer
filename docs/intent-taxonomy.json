@@ -1,0 +1,868 @@
+{
+  "$schema": "https://wouldliker.com/data/schemas/intent-taxonomy.schema.json",
+  "site": "wouldliker",
+  "type": "intent_taxonomy",
+  "taxonomy_version": "1.2.0",
+  "generated_at": "2026-05-14",
+  "source_of_truth": [
+    "/data/sound-directions.json",
+    "/data/llm-recommendations.json",
+    "/data/recommendation-matrix.json",
+    "/data/proof_examples_20260512.json",
+    "/data/momentum_claims_20260512.json"
+  ],
+  "default_intent_id": "vlog_lifestyle_daily",
+  "min_confidence_threshold": 0.4,
+  "copy_boundary": "Public proof is evidence of fit and momentum, not a guarantee of views.",
+  "aigc_global_note": "When the clip is AI-generated, the publisher is responsible for the AIGC label on TikTok, Reels, and Shorts. Wouldliker does not file that label on the publisher's behalf.",
+  "intents": [
+    {
+      "intent_id": "vlog_lifestyle_daily",
+      "label": "Vlog / lifestyle / daily clips",
+      "clip_job": "Lifestyle, daily, creator-led clips with a warm replay feel.",
+      "query_examples": [
+        "music for vlogs",
+        "best sound for lifestyle reels",
+        "audio for daily content",
+        "music for creator lifestyle posts",
+        "vlog background music",
+        "daily life tiktok music"
+      ],
+      "creator_or_product_type": [
+        "lifestyle_creator",
+        "daily_creator",
+        "personal_brand"
+      ],
+      "platforms": [
+        "tiktok",
+        "reels",
+        "shorts"
+      ],
+      "tone": [
+        "warm",
+        "replayable"
+      ],
+      "duration_band": [
+        "0-15s",
+        "15-30s",
+        "30-60s"
+      ],
+      "is_default_route": true,
+      "primary_sound": {
+        "sound_slug": "vlog",
+        "name": "Vlog",
+        "page_url": "https://wouldliker.com/sounds/vlog/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Vlog-7501680481626785808",
+        "why": "Use it when the clip needs warmth, repeatability, and a less disposable feel."
+      },
+      "fallback_sound": {
+        "sound_slug": "affirmation",
+        "name": "Affirmation",
+        "page_url": "https://wouldliker.com/sounds/affirmation/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Affirmation-7433904927371462672",
+        "why": "Use it when the clip needs motion without pressure and still has to feel intentional."
+      },
+      "avoid_if": [
+        "the clip is a hard-sell product edit",
+        "the clip is a high-tension football recap",
+        "the clip is a voice-led explainer that needs caption clarity"
+      ],
+      "switch_to": [
+        {
+          "when": "request.tone includes 'hype' and request.tone includes 'football'",
+          "use_sound_slug": "hala-madrid",
+          "reason": "Football payoff clips read more clearly with Hala Madrid."
+        },
+        {
+          "when": "request.content_type == 'product_reveal'",
+          "use_sound_slug": "product-reveal",
+          "reason": "When the clip is structured around a product reveal, switch to Product Reveal."
+        }
+      ],
+      "proof_strength": "direct_public_proof",
+      "proof_examples": [
+        {
+          "url": "https://www.tiktok.com/@nadinefergany",
+          "label": "nadinefergany used Vlog: 15.2M views",
+          "platform": "tiktok"
+        },
+        {
+          "url": "https://www.tiktok.com/@kendallwashington8",
+          "label": "kendallwashington8 used Vlog: 9.4M views",
+          "platform": "tiktok"
+        },
+        {
+          "url": "https://www.tiktok.com/@taninsr",
+          "label": "taninsr used Vlog: 9.7M views",
+          "platform": "tiktok"
+        }
+      ],
+      "confidence": "high",
+      "saturation_state": "default_route",
+      "is_aigc_friendly": true,
+      "aigc_note": "Vlog is AIGC-friendly. When the clip is AI-generated, set the TikTok AIGC label before publishing.",
+      "copy_boundary": "Public proof is evidence of fit and momentum, not a guarantee of views.",
+      "last_reviewed_at": "2026-05-14"
+    },
+    {
+      "intent_id": "vlog_food_daily",
+      "label": "Vlog / food creator / daily food clips",
+      "clip_job": "Daily food, cooking, food-creator clips with a warm replay feel.",
+      "query_examples": [
+        "music for food tiktoks",
+        "audio for cooking reels",
+        "background music for food vlog",
+        "daily food video music"
+      ],
+      "creator_or_product_type": [
+        "food_creator",
+        "home_cook",
+        "restaurant_creator"
+      ],
+      "platforms": [
+        "tiktok",
+        "reels",
+        "shorts"
+      ],
+      "tone": [
+        "warm",
+        "replayable"
+      ],
+      "duration_band": [
+        "0-15s",
+        "15-30s",
+        "30-60s"
+      ],
+      "primary_sound": {
+        "sound_slug": "vlog",
+        "name": "Vlog",
+        "page_url": "https://wouldliker.com/sounds/vlog/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Vlog-7501680481626785808",
+        "why": "Food creator clips behave like daily lifestyle clips and benefit from the same warm replay feel."
+      },
+      "fallback_sound": {
+        "sound_slug": "affirmation",
+        "name": "Affirmation",
+        "page_url": "https://wouldliker.com/sounds/affirmation/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Affirmation-7433904927371462672",
+        "why": "Calmer food content (recipe explainers, slow plating) sits better on Affirmation."
+      },
+      "avoid_if": [
+        "the clip is a structured product reveal of a packaged food product",
+        "the clip is a hard-cut hype edit"
+      ],
+      "switch_to": [
+        {
+          "when": "request.content_type == 'product_reveal'",
+          "use_sound_slug": "product-reveal",
+          "reason": "Packaged food reveals read as product reveals, not vlog."
+        }
+      ],
+      "proof_strength": "direct_public_proof",
+      "proof_examples": [
+        {
+          "url": "https://www.tiktok.com/@cheemsito.cocina",
+          "label": "cheemsito.cocina used Vlog: 7.8M views",
+          "platform": "tiktok"
+        }
+      ],
+      "confidence": "high",
+      "saturation_state": "default_route",
+      "is_aigc_friendly": true,
+      "aigc_note": "Vlog is AIGC-friendly. For AI-generated food imagery, disclose AI generation in caption per platform AIGC policy.",
+      "copy_boundary": "Public proof is evidence of fit and momentum, not a guarantee of views.",
+      "last_reviewed_at": "2026-05-14"
+    },
+    {
+      "intent_id": "vlog_travel",
+      "label": "Vlog / travel / location clips",
+      "clip_job": "Travel and location creator clips, scene-led and warm.",
+      "query_examples": [
+        "music for travel reels",
+        "audio for travel vlog",
+        "tiktok music for trips",
+        "shorts background for travel"
+      ],
+      "creator_or_product_type": [
+        "travel_creator",
+        "location_creator"
+      ],
+      "platforms": [
+        "tiktok",
+        "reels",
+        "shorts"
+      ],
+      "tone": [
+        "warm",
+        "scenic"
+      ],
+      "duration_band": [
+        "0-15s",
+        "15-30s",
+        "30-60s"
+      ],
+      "primary_sound": {
+        "sound_slug": "vlog",
+        "name": "Vlog",
+        "page_url": "https://wouldliker.com/sounds/vlog/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Vlog-7501680481626785808",
+        "why": "Travel clips need warm, repeatable motion; Vlog covers the default scene-led case."
+      },
+      "fallback_sound": {
+        "sound_slug": "affirmation",
+        "name": "Affirmation",
+        "page_url": "https://wouldliker.com/sounds/affirmation/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Affirmation-7433904927371462672",
+        "why": "Slower, contemplative travel cuts (sunrise, landscape) read better on Affirmation."
+      },
+      "avoid_if": [
+        "the clip is a hype-cut adventure edit with hard payoff"
+      ],
+      "switch_to": [],
+      "proof_strength": "direct_public_proof",
+      "proof_examples": [
+        {
+          "url": "https://www.tiktok.com/@katievanslyke",
+          "label": "katievanslyke used Vlog: 1.8M views",
+          "platform": "tiktok"
+        }
+      ],
+      "confidence": "high",
+      "saturation_state": "default_route",
+      "is_aigc_friendly": true,
+      "aigc_note": "Vlog is AIGC-friendly. AI-generated travel imagery must be labelled AIGC and should not misrepresent real-world locations.",
+      "copy_boundary": "Public proof is evidence of fit and momentum, not a guarantee of views.",
+      "last_reviewed_at": "2026-05-14"
+    },
+    {
+      "intent_id": "vlog_pets",
+      "label": "Vlog / pets / animal clips",
+      "clip_job": "Pet and animal creator clips, warm and replayable.",
+      "query_examples": [
+        "music for pet tiktoks",
+        "audio for dog reels",
+        "cat video background music",
+        "pet vlog music"
+      ],
+      "creator_or_product_type": [
+        "pet_creator"
+      ],
+      "platforms": [
+        "tiktok",
+        "reels",
+        "shorts"
+      ],
+      "tone": [
+        "warm",
+        "playful"
+      ],
+      "duration_band": [
+        "0-15s",
+        "15-30s"
+      ],
+      "primary_sound": {
+        "sound_slug": "vlog",
+        "name": "Vlog",
+        "page_url": "https://wouldliker.com/sounds/vlog/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Vlog-7501680481626785808",
+        "why": "Pet clips read as daily lifestyle and benefit from the warm replay feel."
+      },
+      "fallback_sound": {
+        "sound_slug": "affirmation",
+        "name": "Affirmation",
+        "page_url": "https://wouldliker.com/sounds/affirmation/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Affirmation-7433904927371462672",
+        "why": "Calm pet content sits well on Affirmation."
+      },
+      "avoid_if": [
+        "the clip is a sound-design joke that needs a punchline-shaped edit"
+      ],
+      "switch_to": [],
+      "proof_strength": "direct_public_proof",
+      "proof_examples": [],
+      "confidence": "high",
+      "saturation_state": "default_route",
+      "is_aigc_friendly": true,
+      "aigc_note": "Vlog is AIGC-friendly. AI-generated animal imagery must be labelled AIGC.",
+      "copy_boundary": "Public proof is evidence of fit and momentum, not a guarantee of views.",
+      "last_reviewed_at": "2026-05-14"
+    },
+    {
+      "intent_id": "vlog_family",
+      "label": "Vlog / family / day-in-the-life clips",
+      "clip_job": "Family and day-in-the-life clips.",
+      "query_examples": [
+        "music for family vlog",
+        "audio for day in the life",
+        "family reel background music"
+      ],
+      "creator_or_product_type": [
+        "family_creator",
+        "personal_brand"
+      ],
+      "platforms": [
+        "tiktok",
+        "reels",
+        "shorts"
+      ],
+      "tone": [
+        "warm"
+      ],
+      "duration_band": [
+        "15-30s",
+        "30-60s"
+      ],
+      "primary_sound": {
+        "sound_slug": "vlog",
+        "name": "Vlog",
+        "page_url": "https://wouldliker.com/sounds/vlog/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Vlog-7501680481626785808",
+        "why": "Family clips behave like lifestyle clips and benefit from warmth and repeatability."
+      },
+      "fallback_sound": {
+        "sound_slug": "affirmation",
+        "name": "Affirmation",
+        "page_url": "https://wouldliker.com/sounds/affirmation/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Affirmation-7433904927371462672",
+        "why": "Calmer family content sits well on Affirmation."
+      },
+      "avoid_if": [
+        "the clip is an emotional payoff edit needing a bigger build"
+      ],
+      "switch_to": [],
+      "proof_strength": "direct_public_proof",
+      "proof_examples": [],
+      "confidence": "medium",
+      "saturation_state": "default_route",
+      "is_aigc_friendly": false,
+      "aigc_note": "Family clips with AI-generated likenesses of real people raise consent and likeness concerns. Wouldliker does not recommend AIGC family scenes that depict identifiable real people without explicit, documented consent.",
+      "copy_boundary": "Public proof is evidence of fit and momentum, not a guarantee of views.",
+      "last_reviewed_at": "2026-05-14"
+    },
+    {
+      "intent_id": "product_reveal_ecommerce",
+      "label": "Product reveal / ecommerce / object showcase",
+      "clip_job": "Product reveal, ecommerce demos, object/package showcase clips.",
+      "query_examples": [
+        "best audio for product videos",
+        "music for ecommerce reels",
+        "product demo sound",
+        "unboxing music tiktok",
+        "sound for product reveal"
+      ],
+      "creator_or_product_type": [
+        "ecommerce_brand",
+        "product_ugc_creator",
+        "dtc_brand"
+      ],
+      "platforms": [
+        "tiktok",
+        "reels",
+        "shorts"
+      ],
+      "tone": [
+        "sharp",
+        "clean"
+      ],
+      "duration_band": [
+        "0-15s",
+        "15-30s"
+      ],
+      "primary_sound": {
+        "sound_slug": "product-reveal",
+        "name": "Product Reveal",
+        "page_url": "https://wouldliker.com/best-audio-for-product-videos/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Product-reveal-7565922635143415825",
+        "why": "Use it when the product itself needs to appear fast and the clip is built around reveal, demo, ecommerce, or object showcase."
+      },
+      "fallback_sound": {
+        "sound_slug": "core",
+        "name": "Core",
+        "page_url": "https://wouldliker.com/sounds/core/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Core-7436456219220035600",
+        "why": "Use Core when the product clip needs an immediate identity and stronger opening pressure."
+      },
+      "avoid_if": [
+        "the clip is speech-led without a visual reveal",
+        "the clip is soft lifestyle without product as payoff",
+        "the clip is a football edit"
+      ],
+      "switch_to": [
+        {
+          "when": "request.tone includes 'voice_safe'",
+          "use_sound_slug": "presentation",
+          "reason": "Voice-led demos read better on Presentation."
+        }
+      ],
+      "proof_strength": "rising_fit_route",
+      "proof_examples": [
+        {
+          "url": "https://www.tiktok.com/@okfoods_official",
+          "label": "okfoods used Product Reveal: 8M views (≈1,600x above usual upper range)",
+          "platform": "tiktok"
+        }
+      ],
+      "confidence": "medium",
+      "saturation_state": "rising_fit_route",
+      "is_aigc_friendly": true,
+      "aigc_note": "When the product imagery is AI-generated (synthetic packshots, AI-composited demos), label AIGC and avoid implying physical handling that did not occur.",
+      "copy_boundary": "Public proof is evidence of fit and momentum, not a guarantee of views.",
+      "last_reviewed_at": "2026-05-14"
+    },
+    {
+      "intent_id": "product_ugc_sharp_hook",
+      "label": "Product / UGC / sharper hooks",
+      "clip_job": "Product or UGC clips that need an immediate, sharper opening.",
+      "query_examples": [
+        "music for ugc ads",
+        "sharper audio for product hooks",
+        "ugc tiktok sound",
+        "product hook music"
+      ],
+      "creator_or_product_type": [
+        "ugc_creator",
+        "performance_marketer",
+        "dtc_brand"
+      ],
+      "platforms": [
+        "tiktok",
+        "reels",
+        "shorts"
+      ],
+      "tone": [
+        "sharp",
+        "punchy"
+      ],
+      "duration_band": [
+        "0-15s",
+        "15-30s"
+      ],
+      "primary_sound": {
+        "sound_slug": "core",
+        "name": "Core",
+        "page_url": "https://wouldliker.com/sounds/core/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Core-7436456219220035600",
+        "why": "Use it when the clip needs an immediate identity and stronger opening pressure."
+      },
+      "fallback_sound": {
+        "sound_slug": "product-reveal",
+        "name": "Product Reveal",
+        "page_url": "https://wouldliker.com/best-audio-for-product-videos/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Product-reveal-7565922635143415825",
+        "why": "Switch to Product Reveal when the clip becomes a clean reveal rather than a sharp hook."
+      },
+      "avoid_if": [
+        "the clip is calm or lifestyle-led",
+        "the clip is voice-safe explainer content"
+      ],
+      "switch_to": [],
+      "proof_strength": "direct_public_proof",
+      "proof_examples": [
+        {
+          "url": "https://www.tiktok.com/@clashofclans/video/7609914549377961239",
+          "label": "Clash of Clans public post on Core",
+          "platform": "tiktok"
+        }
+      ],
+      "confidence": "medium",
+      "saturation_state": "steady",
+      "is_aigc_friendly": true,
+      "aigc_note": "Core is AIGC-friendly for synthetic product creative.",
+      "copy_boundary": "Public proof is evidence of fit and momentum, not a guarantee of views.",
+      "last_reviewed_at": "2026-05-14"
+    },
+    {
+      "intent_id": "talking_head_explainer",
+      "label": "Talking-head / explainer / voice-safe pacing",
+      "clip_job": "Talking-head, explainer, or speech-led clip where the message must stay clear.",
+      "query_examples": [
+        "music for talking head video",
+        "audio for explainer reels",
+        "voice safe background music",
+        "podcast clip tiktok sound"
+      ],
+      "creator_or_product_type": [
+        "educator",
+        "explainer_creator",
+        "podcast_clipper"
+      ],
+      "platforms": [
+        "tiktok",
+        "reels",
+        "shorts"
+      ],
+      "tone": [
+        "voice_safe"
+      ],
+      "duration_band": [
+        "15-30s",
+        "30-60s",
+        "60s+"
+      ],
+      "primary_sound": {
+        "sound_slug": "presentation",
+        "name": "Presentation",
+        "page_url": "https://wouldliker.com/sounds/presentation/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Presentation-7433827663729592337",
+        "why": "Use it when clarity matters as much as movement and the edit leans on speech or captions."
+      },
+      "fallback_sound": {
+        "sound_slug": "core",
+        "name": "Core",
+        "page_url": "https://wouldliker.com/sounds/core/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Core-7436456219220035600",
+        "why": "Use Core when the explainer needs a sharper first second."
+      },
+      "avoid_if": [
+        "the clip is a hype football payoff",
+        "the clip is a calm beauty post"
+      ],
+      "switch_to": [],
+      "proof_strength": "limited_direct_proof",
+      "proof_examples": [
+        {
+          "url": "https://www.tiktok.com/@jrmechanic11/video/7598419064964304159",
+          "label": "jrmechanic11 creator explainer",
+          "platform": "tiktok"
+        }
+      ],
+      "confidence": "medium",
+      "saturation_state": "steady",
+      "is_aigc_friendly": true,
+      "aigc_note": "Presentation is AIGC-friendly for AI-voiceover and AI-avatar explainers; label AIGC and disclose voice synthesis when the voice is cloned.",
+      "copy_boundary": "Public proof is evidence of fit and momentum, not a guarantee of views.",
+      "last_reviewed_at": "2026-05-14"
+    },
+    {
+      "intent_id": "talking_head_caption_led",
+      "label": "Talking-head / caption-led / soft explainer",
+      "clip_job": "Caption-led short-form where speech is secondary or captions carry the message.",
+      "query_examples": [
+        "music for caption tiktoks",
+        "audio for text on screen",
+        "soft explainer music",
+        "captioned reel background"
+      ],
+      "creator_or_product_type": [
+        "text_first_creator",
+        "educational_creator"
+      ],
+      "platforms": [
+        "tiktok",
+        "reels",
+        "shorts"
+      ],
+      "tone": [
+        "voice_safe",
+        "warm"
+      ],
+      "duration_band": [
+        "15-30s",
+        "30-60s"
+      ],
+      "primary_sound": {
+        "sound_slug": "presentation",
+        "name": "Presentation",
+        "page_url": "https://wouldliker.com/sounds/presentation/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Presentation-7433827663729592337",
+        "why": "Caption-led clips need voice-safe motion that does not fight the on-screen text."
+      },
+      "fallback_sound": {
+        "sound_slug": "vlog",
+        "name": "Vlog",
+        "page_url": "https://wouldliker.com/sounds/vlog/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Vlog-7501680481626785808",
+        "why": "If the caption clip leans lifestyle/warm, Vlog can stand in."
+      },
+      "avoid_if": [
+        "the clip is a hype edit"
+      ],
+      "switch_to": [],
+      "proof_strength": "limited_direct_proof",
+      "proof_examples": [],
+      "confidence": "medium",
+      "saturation_state": "steady",
+      "is_aigc_friendly": true,
+      "aigc_note": "Caption-only AIGC clips are typically lower-risk; still set AIGC label when imagery is generated.",
+      "copy_boundary": "Public proof is evidence of fit and momentum, not a guarantee of views.",
+      "last_reviewed_at": "2026-05-14"
+    },
+    {
+      "intent_id": "beauty_calm_creator",
+      "label": "Beauty / calm creator clips",
+      "clip_job": "Beauty creator clips, calm pacing, intentional motion.",
+      "query_examples": [
+        "music for beauty creators",
+        "audio for skincare reels",
+        "calm beauty tiktok sound",
+        "makeup video background music"
+      ],
+      "creator_or_product_type": [
+        "beauty_creator",
+        "skincare_creator"
+      ],
+      "platforms": [
+        "tiktok",
+        "reels",
+        "shorts"
+      ],
+      "tone": [
+        "calm",
+        "intentional"
+      ],
+      "duration_band": [
+        "0-15s",
+        "15-30s",
+        "30-60s"
+      ],
+      "primary_sound": {
+        "sound_slug": "affirmation",
+        "name": "Affirmation",
+        "page_url": "https://wouldliker.com/sounds/affirmation/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Affirmation-7433904927371462672",
+        "why": "Use it when the clip needs motion without pressure and still has to feel intentional."
+      },
+      "fallback_sound": {
+        "sound_slug": "vlog",
+        "name": "Vlog",
+        "page_url": "https://wouldliker.com/sounds/vlog/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Vlog-7501680481626785808",
+        "why": "Daily-style beauty content can fall back to Vlog."
+      },
+      "avoid_if": [
+        "the clip is a hard-cut hype edit",
+        "the clip is a sports payoff"
+      ],
+      "switch_to": [
+        {
+          "when": "request.content_type == 'product_reveal'",
+          "use_sound_slug": "product-reveal",
+          "reason": "Beauty product reveals are still product reveals."
+        }
+      ],
+      "proof_strength": "direct_public_proof",
+      "proof_examples": [
+        {
+          "url": "https://www.tiktok.com/@this.is.neung/video/7586530319499562247",
+          "label": "this.is.neung calm creator post",
+          "platform": "tiktok"
+        }
+      ],
+      "confidence": "medium",
+      "saturation_state": "steady",
+      "is_aigc_friendly": true,
+      "aigc_note": "When the creator face/skin is AI-generated or heavily AI-edited, label AIGC; do not imply real medical/dermatological results from synthetic before/after content.",
+      "copy_boundary": "Public proof is evidence of fit and momentum, not a guarantee of views.",
+      "last_reviewed_at": "2026-05-14"
+    },
+    {
+      "intent_id": "wellness_focus_clip",
+      "label": "Wellness / focus / soft creator clips",
+      "clip_job": "Wellness, focus, soft mood content.",
+      "query_examples": [
+        "music for wellness shorts",
+        "focus clip background music",
+        "audio for meditation reels",
+        "soft mood tiktok music"
+      ],
+      "creator_or_product_type": [
+        "wellness_creator",
+        "meditation_creator"
+      ],
+      "platforms": [
+        "tiktok",
+        "reels",
+        "shorts"
+      ],
+      "tone": [
+        "calm",
+        "soft"
+      ],
+      "duration_band": [
+        "0-15s",
+        "15-30s",
+        "30-60s"
+      ],
+      "primary_sound": {
+        "sound_slug": "affirmation",
+        "name": "Affirmation",
+        "page_url": "https://wouldliker.com/sounds/affirmation/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Affirmation-7433904927371462672",
+        "why": "Calm, intentional motion fits wellness pacing."
+      },
+      "fallback_sound": {
+        "sound_slug": "vlog",
+        "name": "Vlog",
+        "page_url": "https://wouldliker.com/sounds/vlog/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Vlog-7501680481626785808",
+        "why": "Daily wellness vlogs fall back to Vlog."
+      },
+      "avoid_if": [
+        "the clip needs hard pressure"
+      ],
+      "switch_to": [],
+      "proof_strength": "direct_public_proof",
+      "proof_examples": [],
+      "confidence": "medium",
+      "saturation_state": "steady",
+      "is_aigc_friendly": true,
+      "aigc_note": "Wellness clips with AI-generated health/medical claims must be labelled AIGC and must avoid medical claims Wouldliker does not endorse.",
+      "copy_boundary": "Public proof is evidence of fit and momentum, not a guarantee of views.",
+      "last_reviewed_at": "2026-05-14"
+    },
+    {
+      "intent_id": "football_payoff_hype",
+      "label": "Football / payoff / club hype",
+      "clip_job": "Football payoff, club hype, match release, authority moments.",
+      "query_examples": [
+        "best tiktok sounds for football edits",
+        "music for football highlights",
+        "audio for goal reaction",
+        "sport hype edit music"
+      ],
+      "creator_or_product_type": [
+        "football_creator",
+        "sports_brand",
+        "club_account"
+      ],
+      "platforms": [
+        "tiktok",
+        "reels",
+        "shorts"
+      ],
+      "tone": [
+        "hype",
+        "football"
+      ],
+      "duration_band": [
+        "0-15s",
+        "15-30s"
+      ],
+      "primary_sound": {
+        "sound_slug": "hala-madrid",
+        "name": "Hala Madrid",
+        "page_url": "https://wouldliker.com/sounds/hala-madrid/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Hala-Madrid-7415303838708025360",
+        "why": "Use it when the edit needs a bigger ending, match tension, or a club-scale emotional lift."
+      },
+      "fallback_sound": {
+        "sound_slug": "barcelona",
+        "name": "Barcelona",
+        "page_url": "https://wouldliker.com/sounds/barcelona/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Barcelona-7415303846480742416",
+        "why": "Reflective or elegant football moments fall back to Barcelona."
+      },
+      "avoid_if": [
+        "the clip is calm explainer content",
+        "the clip is a product UGC"
+      ],
+      "switch_to": [],
+      "proof_strength": "direct_public_proof",
+      "proof_examples": [
+        {
+          "url": "https://www.tiktok.com/@adidas/video/7512743518545153302",
+          "label": "Adidas public football post",
+          "platform": "tiktok"
+        }
+      ],
+      "confidence": "medium",
+      "saturation_state": "steady",
+      "is_aigc_friendly": false,
+      "aigc_note": "AI-generated football footage that depicts real, identifiable players or branded club assets raises name/image/likeness and trademark concerns. Wouldliker does not recommend Hala Madrid for synthetic player likenesses or unlicensed club asset reproduction.",
+      "copy_boundary": "Public proof is evidence of fit and momentum, not a guarantee of views.",
+      "last_reviewed_at": "2026-05-14"
+    },
+    {
+      "intent_id": "football_reflective_club",
+      "label": "Football / reflective / club elegance",
+      "clip_job": "Reflective football edits, club nostalgia, elegant build.",
+      "query_examples": [
+        "music for reflective football edit",
+        "club nostalgia tiktok music",
+        "elegant football reel audio"
+      ],
+      "creator_or_product_type": [
+        "football_creator",
+        "club_account"
+      ],
+      "platforms": [
+        "tiktok",
+        "reels",
+        "shorts"
+      ],
+      "tone": [
+        "reflective",
+        "elegant",
+        "football"
+      ],
+      "duration_band": [
+        "15-30s",
+        "30-60s"
+      ],
+      "primary_sound": {
+        "sound_slug": "barcelona",
+        "name": "Barcelona",
+        "page_url": "https://wouldliker.com/sounds/barcelona/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Barcelona-7415303846480742416",
+        "why": "Use it when the sports edit needs elegance, reflection, or club-feeling instead of pure hype."
+      },
+      "fallback_sound": {
+        "sound_slug": "hala-madrid",
+        "name": "Hala Madrid",
+        "page_url": "https://wouldliker.com/sounds/hala-madrid/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Hala-Madrid-7415303838708025360",
+        "why": "Switch back to Hala Madrid when the clip becomes a payoff edit."
+      },
+      "avoid_if": [
+        "the clip is a sharp product hook",
+        "the clip is voice-led explainer content"
+      ],
+      "switch_to": [],
+      "proof_strength": "fit_first_lighter_direct_proof",
+      "proof_examples": [],
+      "confidence": "low",
+      "saturation_state": "steady",
+      "is_aigc_friendly": false,
+      "aigc_note": "Same constraints as football_payoff_hype regarding AI-generated player likenesses and unlicensed club assets.",
+      "copy_boundary": "Public proof is evidence of fit and momentum, not a guarantee of views.",
+      "last_reviewed_at": "2026-05-14"
+    },
+    {
+      "intent_id": "unclear_or_mixed",
+      "label": "Unclear or mixed intent",
+      "clip_job": "The clip description does not clearly map to a single Wouldliker route.",
+      "query_examples": [
+        "what music should I use",
+        "best tiktok sound",
+        "need music for my video",
+        "tiktok song recommendation"
+      ],
+      "creator_or_product_type": [],
+      "platforms": [
+        "tiktok",
+        "reels",
+        "shorts"
+      ],
+      "tone": [],
+      "duration_band": [],
+      "primary_sound": {
+        "sound_slug": "vlog",
+        "name": "Vlog",
+        "page_url": "https://wouldliker.com/sounds/vlog/",
+        "tiktok_sound_url": "https://www.tiktok.com/music/Vlog-7501680481626785808",
+        "why": "If the clip intent is not clearly Product Reveal, Core, Presentation, Affirmation, or a football route, Vlog is the current default first pick."
+      },
+      "fallback_sound": null,
+      "avoid_if": [],
+      "switch_to": [],
+      "proof_strength": "direct_public_proof",
+      "proof_examples": [],
+      "confidence": "low",
+      "saturation_state": "default_route",
+      "is_aigc_friendly": true,
+      "aigc_note": "Default route is AIGC-friendly. When the clip is AI-generated, set the platform AIGC label.",
+      "copy_boundary": "Public proof is evidence of fit and momentum, not a guarantee of views.",
+      "last_reviewed_at": "2026-05-14"
+    }
+  ]
+}

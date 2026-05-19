@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Validate JSON
+        run: python -m json.tool examples/n8n/wouldliker-recommend.json >/dev/null
+      - name: Validate JavaScript
+        run: node --check examples/nodejs/wouldliker.js
+      - name: Validate Python
+        run: python -m py_compile examples/python/wouldliker.py examples/comfyui/wouldliker_node.py examples/comfyui/__init__.py
+
