@@ -60,6 +60,49 @@ Boundary language:
 This workflow does not auto-post to TikTok and does not download or redistribute audio. It returns an official TikTok sound URL and guidance for the user's own publishing step. Public proof is evidence of fit and momentum, not a guarantee of views.
 ```
 
+Long description:
+
+```text
+This n8n workflow turns a product or short-form clip description into a publishable Wouldliker sound pack.
+
+Flow:
+1. Webhook receives a product or clip description.
+2. Normalize input into Wouldliker fields.
+3. POST /api/recommend returns the recommended Wouldliker sound, official TikTok sound URL, TikTok music ID, public proof, and sound direction.
+4. POST /api/brief returns a short video brief, caption variants, hashtag pack, and boundary copy.
+5. The final node shapes a flat object for downstream tools.
+
+Use it inside AI-video, ecommerce video, UGC, content ops, or product feed workflows. The workflow does not auto-post to TikTok, does not download audio, and does not promise views. It gives your existing publisher/uploader the official TikTok sound URL/music ID plus caption-ready copy.
+```
+
+Expected final fields:
+
+```text
+sound_name
+sound_slug
+tiktok_sound_url
+tiktok_music_id
+sound_direction
+clip_brief
+caption_short
+caption_mid
+caption_full
+hashtag_pack
+aigc_disclosure
+copy_boundary
+```
+
+Creator hub notes:
+
+```text
+- Use the raw GitHub URL if the form accepts a URL import.
+- If the Creator hub returns a 400, retry with the downloaded JSON file and no browser extensions.
+- No credentials are required.
+- No pinData is included.
+- No secrets or API keys are included.
+- The two outbound calls are POST https://wouldliker.com/api/recommend and POST https://wouldliker.com/api/brief.
+```
+
 ## Manual n8n Import
 
 1. Open n8n.
@@ -75,4 +118,3 @@ This workflow does not auto-post to TikTok and does not download or redistribute
 2. Add the raw n8n workflow URL to `/developers/examples/n8n/`.
 3. Submit the workflow to n8n's template library / creator hub.
 4. Send the GitHub URL in partner outreach instead of attaching files.
-

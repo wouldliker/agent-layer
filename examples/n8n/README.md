@@ -2,6 +2,12 @@
 
 Import `wouldliker-recommend.json` into n8n.
 
+Raw import URL:
+
+```text
+https://raw.githubusercontent.com/wouldliker/agent-layer/main/examples/n8n/wouldliker-recommend.json
+```
+
 The workflow has five nodes:
 
 1. Webhook: product brief in.
@@ -33,6 +39,8 @@ The final node returns:
 - `sound_name`
 - `sound_slug`
 - `tiktok_sound_url`
+- `tiktok_music_id`
+- `sound_direction`
 - `clip_brief`
 - `caption_short`
 - `caption_mid`
@@ -44,4 +52,3 @@ The final node returns:
 ## Boundary
 
 The workflow stops at recommendation and brief generation. Your own publisher/uploader attaches the official TikTok sound URL in the final upload step.
-

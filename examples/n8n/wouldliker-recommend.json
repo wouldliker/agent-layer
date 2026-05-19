@@ -81,6 +81,8 @@
             { "name": "sound_name",       "value": "={{ $json.sound.name }}" },
             { "name": "sound_slug",       "value": "={{ $json.sound.sound_slug }}" },
             { "name": "tiktok_sound_url", "value": "={{ $json.sound.tiktok_sound_url }}" },
+            { "name": "tiktok_music_id",  "value": "={{ $json.sound.tiktok_music_id }}" },
+            { "name": "sound_direction",  "value": "={{ $node['Wouldliker: recommend sound'].json.sound_direction ? $node['Wouldliker: recommend sound'].json.sound_direction.sonic_family : '' }}" },
             { "name": "clip_brief",       "value": "={{ $json.clip_brief }}" },
             { "name": "caption_short",    "value": "={{ $json.caption_pack.short }}" },
             { "name": "caption_mid",      "value": "={{ $json.caption_pack.mid }}" },
@@ -116,13 +118,14 @@
   "settings": { "executionOrder": "v1" },
   "meta": {
     "templateCredsSetupCompleted": true,
-    "wouldliker_template_version": "1.2.0",
-    "description": "Webhook → recommend → brief → shaped output. Drop into any AI-video pipeline. Hand the returned tiktok_sound_url to your downstream uploader. Public proof is evidence of fit and momentum, not a guarantee of views."
+    "wouldliker_template_version": "1.3.0",
+    "description": "Webhook → recommend → brief → shaped output. Drop into any AI-video pipeline. Hand the returned tiktok_sound_url and tiktok_music_id to your downstream uploader. Public proof is evidence of fit and momentum, not a guarantee of views."
   },
   "tags": [
     { "name": "wouldliker" },
     { "name": "tiktok" },
     { "name": "ai-video" },
-    { "name": "product-video" }
+    { "name": "product-video" },
+    { "name": "sound-direction" }
   ]
 }
