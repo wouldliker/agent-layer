@@ -100,31 +100,31 @@
             },
             {
               "name": "sound_name",
-              "value": "={{ $json.name }}"
+              "value": "={{ $json.sound.name }}"
             },
             {
               "name": "sound_slug",
-              "value": "={{ $json.sound_slug }}"
+              "value": "={{ $json.sound.sound_slug }}"
             },
             {
               "name": "tiktok_sound_url",
-              "value": "={{ $json.tiktok_sound_url }}"
+              "value": "={{ $json.sound.tiktok_sound_url }}"
             },
             {
               "name": "tiktok_music_id",
-              "value": "={{ $json.tiktok_music_id }}"
+              "value": "={{ $json.sound.tiktok_music_id }}"
             },
             {
               "name": "page_url",
-              "value": "={{ $json.page_url }}"
+              "value": "={{ $json.sound.page_url }}"
             },
             {
               "name": "saturation_state",
-              "value": "={{ $json.saturation_state }}"
+              "value": "={{ $json.sound.saturation_state }}"
             },
             {
               "name": "copy_boundary",
-              "value": "={{ $node['Normalize sound slug'].json.copy_boundary }}"
+              "value": "={{ $json.copy_boundary || $node['Normalize sound slug'].json.copy_boundary }}"
             }
           ]
         },
