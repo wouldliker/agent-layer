@@ -1,5 +1,7 @@
 {
   "name": "Wouldliker — AI product video music recommendation",
+  "active": false,
+  "versionId": "wouldliker-v1.3.0",
   "nodes": [
     {
       "parameters": {
