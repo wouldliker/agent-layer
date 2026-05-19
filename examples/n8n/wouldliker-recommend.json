@@ -47,8 +47,18 @@
           "parameters": [{ "name": "content-type", "value": "application/json" }]
         },
         "sendBody": true,
-        "bodyContentType": "json",
-        "jsonBody": "={{ JSON.stringify({\n  description:      $json.description,\n  platform:         $json.platform,\n  content_type:     $json.content_type,\n  duration_seconds: 22,\n  language:         $json.language,\n  is_aigc:          $json.is_aigc\n}) }}",
+        "contentType": "json",
+        "specifyBody": "keypair",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "description",      "value": "={{ $json.description }}" },
+            { "name": "platform",         "value": "={{ $json.platform }}" },
+            { "name": "content_type",     "value": "={{ $json.content_type }}" },
+            { "name": "duration_seconds", "value": 22 },
+            { "name": "language",         "value": "={{ $json.language }}" },
+            { "name": "is_aigc",          "value": "={{ $json.is_aigc }}" }
+          ]
+        },
         "options": {}
       },
       "id": "recommend",
@@ -66,8 +76,18 @@
           "parameters": [{ "name": "content-type", "value": "application/json" }]
         },
         "sendBody": true,
-        "bodyContentType": "json",
-        "jsonBody": "={{ JSON.stringify({\n  sound_slug:       $json.primary_sound.sound_slug,\n  description:      $node['Normalize input'].json.description,\n  platform:         $node['Normalize input'].json.platform,\n  duration_seconds: 22,\n  language:         $node['Normalize input'].json.language,\n  is_aigc:          $node['Normalize input'].json.is_aigc\n}) }}",
+        "contentType": "json",
+        "specifyBody": "keypair",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "sound_slug",       "value": "={{ $json.primary_sound.sound_slug }}" },
+            { "name": "description",      "value": "={{ $node['Normalize input'].json.description }}" },
+            { "name": "platform",         "value": "={{ $node['Normalize input'].json.platform }}" },
+            { "name": "duration_seconds", "value": 22 },
+            { "name": "language",         "value": "={{ $node['Normalize input'].json.language }}" },
+            { "name": "is_aigc",          "value": "={{ $node['Normalize input'].json.is_aigc }}" }
+          ]
+        },
         "options": {}
       },
       "id": "brief",
@@ -120,7 +140,7 @@
   "settings": { "executionOrder": "v1" },
   "meta": {
     "templateCredsSetupCompleted": true,
-    "wouldliker_template_version": "1.3.0",
+    "wouldliker_template_version": "1.3.1",
     "description": "Webhook → recommend → brief → shaped output. Drop into any AI-video pipeline. Hand the returned tiktok_sound_url and tiktok_music_id to your downstream uploader. Public proof is evidence of fit and momentum, not a guarantee of views."
   },
   "tags": [
