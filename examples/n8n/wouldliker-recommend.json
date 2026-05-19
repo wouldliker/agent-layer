@@ -1,8 +1,44 @@
 {
   "name": "Wouldliker — AI product video music recommendation",
   "active": false,
-  "versionId": "wouldliker-v1.3.0",
+  "versionId": "wouldliker-v1.3.2",
   "nodes": [
+    {
+      "parameters": {
+        "content": "## How it works\nThis workflow turns a product or short-form clip description into a Wouldliker sound pack.\n\n1. A webhook receives the clip or product description.\n2. The input is normalized into Wouldliker API fields.\n3. `/api/recommend` returns a recommended sound, TikTok sound URL, music ID, proof, and sound direction.\n4. `/api/brief` returns a video brief, captions, hashtags, and boundary copy.\n5. The final node shapes a flat object for downstream tools.",
+        "height": 360,
+        "width": 460
+      },
+      "id": "note-how-it-works",
+      "name": "How it works",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [220, -220]
+    },
+    {
+      "parameters": {
+        "content": "## Set up steps\nSetup time: about 5 minutes.\n\n1. Import this template.\n2. Execute the workflow once to enable the test webhook.\n3. Send a POST request to the webhook with `description`, `platform`, `content_type`, `language`, and `is_aigc`.\n4. Connect the final output to your own publisher, CMS, Slack, Notion, Airtable, Shopify, or content queue.\n\nNo credentials or API keys are required.",
+        "height": 320,
+        "width": 460
+      },
+      "id": "note-setup",
+      "name": "Set up steps",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [700, -220]
+    },
+    {
+      "parameters": {
+        "content": "## Boundaries\nWouldliker returns recommendation data only.\n\n- No TikTok auto-posting.\n- No MP3 or audio file redistribution.\n- No guaranteed views.\n- The publisher attaches the returned `tiktok_sound_url` or `tiktok_music_id` in their own upload step.\n- If `is_aigc` is true, the publisher is responsible for platform disclosure and labeling.",
+        "height": 300,
+        "width": 460
+      },
+      "id": "note-boundaries",
+      "name": "Boundaries",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1180, -220]
+    },
     {
       "parameters": {
         "httpMethod": "POST",
@@ -140,7 +176,7 @@
   "settings": { "executionOrder": "v1" },
   "meta": {
     "templateCredsSetupCompleted": true,
-    "wouldliker_template_version": "1.3.1",
+    "wouldliker_template_version": "1.3.2",
     "description": "Webhook → recommend → brief → shaped output. Drop into any AI-video pipeline. Hand the returned tiktok_sound_url and tiktok_music_id to your downstream uploader. Public proof is evidence of fit and momentum, not a guarantee of views."
   },
   "tags": [
