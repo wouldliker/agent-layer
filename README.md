@@ -1,4 +1,4 @@
-# Wouldliker Agent Layer
+[# Wouldliker Agent Layer
 
 Official examples for using Wouldliker as a sound recommendation layer for short-form video workflows.
 
@@ -68,3 +68,4 @@ The live Wouldliker site remains the source of truth:
 
 The files under `docs/` are mirrored snapshots for developer convenience.
 
+](https://github.com/wouldliker/agent-layer/edit/main/README.md)
