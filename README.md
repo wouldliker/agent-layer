@@ -1,10 +1,50 @@
-[# Wouldliker Agent Layer
+# Wouldliker Agent Layer
 
 Official examples for using Wouldliker as a sound recommendation layer for short-form video workflows.
 
 Wouldliker returns a recommended sound route, official TikTok sound URL, public proof, and a video brief/caption pack for a short-form clip description.
 
 Public proof is evidence of fit and momentum, not a guarantee of views.
+
+## MCP server for short-form video music recommendations
+
+Describe a TikTok, Reel or YouTube Short to find a track in the Wouldliker catalog. The server returns the recording title, official TikTok sound ID and sound page. Audio files and commercial licenses are separate.
+
+Connect to `https://wouldliker.com/mcp` over Streamable HTTP. No API key is required.
+
+### Connect with Claude Code
+
+```bash
+claude mcp add --transport http wouldliker https://wouldliker.com/mcp
+```
+
+### Try a product unboxing
+
+Ask your agent to call `recommend_sound` with these arguments.
+
+```json
+{
+  "description": "Find instrumental music for a 20-second product unboxing video without vocals.",
+  "platform": "tiktok",
+  "duration_seconds": 20
+}
+```
+
+On December 22, 2026, the first match was [Product Reveal](https://www.tiktok.com/music/Product-reveal-7565922635143415825). The response included these fields in `primary_sound`.
+
+```json
+{
+  "sound_slug": "product-reveal",
+  "tiktok_music_id": "7565922635143415825",
+  "instrumental": true,
+  "contains_vocals": false,
+  "contains_lyrics": false
+}
+```
+
+Use `get_sound_profile` to check a recording, `get_proof_examples` to find posts that use it, or `compare_sounds` to choose between two tracks. Call `tools/list` for all eight tools and their input schemas.
+
+[Connection guide and examples](https://wouldliker.com/developers/agents/#mcp) · [Claude Code MCP setup](https://code.claude.com/docs/en/mcp) · [Music licensing](https://wouldliker.com/license/)
 
 ## Live Endpoints
 
@@ -68,4 +108,3 @@ The live Wouldliker site remains the source of truth:
 
 The files under `docs/` are mirrored snapshots for developer convenience.
 
-](https://github.com/wouldliker/agent-layer/edit/main/README.md)
